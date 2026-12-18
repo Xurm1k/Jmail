@@ -7,7 +7,7 @@ This log describes user-visible product stages. It does not imply that every rel
 - Add an `Anschreiben Text` column to monthly vacancy sheets and write the finalized letter into the same row as the vacancy.
 - Preserve paragraph breaks, greeting, closing, and applicant name so the text can be pasted into application forms that do not accept a letter attachment.
 - Existing monthly sheets gain the column the next time the workflow accesses them. Ordinary cell copy transfers text and line breaks, not rich-text styling.
-- This source update is a branch change; live Apps Script deployment is not implied.
+- Merged into GitHub `main`. The active Apps Script web deployment (version 28) was read and confirmed to contain the copy-ready letter writer; no new deployment was needed. A live vacancy write was not performed.
 
 ## 2026-11-22 — multilingual public landing page
 

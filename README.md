@@ -20,6 +20,8 @@ The project grew out of a UX problem: the earlier beta asked a new user to navig
 
 The final page does not automatically start an email scan. Suitable jobs are recorded in the user's sheet and relevant emails are archived; other or below-threshold messages are moved to Gmail Trash. Technical failures should leave a message available for a later run. This automated Trash behavior carries a false-positive risk, so use a separate Gmail account and check Trash when piloting.
 
+Each recorded vacancy also gets a copy-ready `Anschreiben Text` cell in the monthly sheet. It contains paragraph breaks, greeting, closing, and applicant name for application forms that accept letter text but not a letter attachment. Ordinary cell copy preserves line breaks, not rich-text styling.
+
 ## Architecture and data
 
 - `index.html` is the public GitHub Pages landing page. `privacy.html` is the public multilingual privacy notice.

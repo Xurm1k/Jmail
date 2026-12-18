@@ -16,7 +16,7 @@ function setupJmail() {
     ss = SpreadsheetApp.create("Jmail — вакансии");
     const sheet = ss.getSheets()[0];
     sheet.setName("Vorlage");
-    sheet.appendRow(["Datum", "Firma", "Bereich", "Quelle", "Status", "Kanal", "Match Score", "CV-Vorlage", "Kontakt E-Mail"]);
+    sheet.appendRow(["Datum", "Firma", "Bereich", "Quelle", "Status", "Kanal", "Match Score", "CV-Vorlage", "Kontakt E-Mail", "Anschreiben Text"]);
     p.setProperty("SPREADSHEET_ID", ss.getId());
   }
   let folder = null;

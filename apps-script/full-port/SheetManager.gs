@@ -14,18 +14,38 @@ function getActiveMonthlySheet(spreadsheet) {
     sheet = ss.insertSheet(sheetName);
     
     if (templateSheet && templateSheet.getLastRow() > 0) {
+      ensureCopyableCoverLetterColumn_(templateSheet);
       const headerRange = templateSheet.getRange(1, 1, 1, templateSheet.getLastColumn());
       headerRange.copyTo(sheet.getRange(1, 1));
     } else {
-      sheet.appendRow(["Datum", "Firma", "Bereich", "Quelle", "Status", "Kanal", "Match Score", "CV-Vorlage", "Kontakt E-Mail"]);
+      sheet.appendRow(["Datum", "Firma", "Bereich", "Quelle", "Status", "Kanal", "Match Score", "CV-Vorlage", "Kontakt E-Mail", "Anschreiben Text"]);
     }
   }
+  ensureCopyableCoverLetterColumn_(sheet);
   return sheet;
+}
+
+function ensureCopyableCoverLetterColumn_(sheet) {
+  let lastColumn = sheet.getLastColumn();
+  if (lastColumn < 1) {
+    sheet.appendRow(["Datum", "Firma", "Bereich", "Quelle", "Status", "Kanal", "Match Score", "CV-Vorlage", "Kontakt E-Mail", "Anschreiben Text"]);
+    lastColumn = 10;
+  }
+  const headers = sheet.getRange(1, 1, 1, lastColumn).getDisplayValues()[0];
+  const existingIndex = headers.findIndex(value => String(value || "").trim().toLowerCase() === "anschreiben text");
+  const column = existingIndex >= 0 ? existingIndex + 1 : Math.max(lastColumn, 9) + 1;
+  const headerCell = sheet.getRange(1, column);
+  if (existingIndex < 0) headerCell.setValue("Anschreiben Text");
+  headerCell.setFontWeight("bold");
+  headerCell.setWrap(true);
+  try { sheet.setColumnWidth(column, 420); } catch (widthError) {}
+  return column;
 }
 
 function writeToActiveMonthlySheet(aiData) {
   const sheet = getActiveMonthlySheet();
   const tracker = aiData.tracker_data;
+  const coverLetterColumn = ensureCopyableCoverLetterColumn_(sheet);
   
   const rowData = [
     tracker.date,
@@ -36,11 +56,23 @@ function writeToActiveMonthlySheet(aiData) {
     tracker.channel || "Website",
     aiData.match_score + "%",
     aiData.template_used || "Custom-AI",
-    aiData.contact_email || "-"
+    aiData.contact_email || "-",
+    ""
   ];
   
+  while (rowData.length < coverLetterColumn) rowData.push("");
+  rowData[coverLetterColumn - 1] = aiData.cover_letter ? signedCoverLetterText_(aiData.cover_letter) : "";
+
   sheet.appendRow(rowData);
   const lastRow = sheet.getLastRow();
+  try {
+    const letterCell = sheet.getRange(lastRow, coverLetterColumn);
+    letterCell.setNumberFormat("@");
+    letterCell.setWrap(true);
+    letterCell.setVerticalAlignment("top");
+  } catch (formatError) {
+    Logger.log("Vacancy saved; cover-letter cell formatting can be restored manually.");
+  }
   try {
     sheet.getRange(lastRow, 5).setDataValidation(SpreadsheetApp.newDataValidation().requireCheckbox().build());
   } catch (validationError) {

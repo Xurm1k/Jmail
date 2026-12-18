@@ -2,6 +2,13 @@
 
 This log describes user-visible product stages. It does not imply that every release has passed OAuth review or an independent security audit.
 
+## 2026-12-18 — copy-ready cover letter in vacancy tracker
+
+- Add an `Anschreiben Text` column to monthly vacancy sheets and write the finalized letter into the same row as the vacancy.
+- Preserve paragraph breaks, greeting, closing, and applicant name so the text can be pasted into application forms that do not accept a letter attachment.
+- Existing monthly sheets gain the column the next time the workflow accesses them. Ordinary cell copy transfers text and line breaks, not rich-text styling.
+- This source update is a branch change; live Apps Script deployment is not implied.
+
 ## 2026-11-22 — multilingual public landing page
 
 - Added Russian, English, German, Ukrainian, Polish, Turkish, Spanish, and French to the public landing page, including its theme control and browser title.

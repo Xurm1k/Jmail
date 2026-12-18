@@ -24,6 +24,7 @@ From an Operations Analytics and Business Analysis perspective, the project demo
 - Kept match threshold, commute limit, job criteria, and contact details editable without rebuilding the whole setup.
 - Changed the last wizard action to **Apply**. It saves settings, verifies that setup prerequisites are ready, then opens the final automation workspace. It does not unexpectedly start scanning email.
 - Separated onboarding from the final page, where the user can run a check, enable/stop daily scheduling, open files, revise settings, and delete Jmail data.
+- Added finalized cover-letter text beside each vacancy in the tracker, with readable paragraph breaks and a complete greeting/closing for application forms that do not accept a letter attachment.
 - Restored distinct action colors: green for run/enable, amber for stop, blue for editing, and red for disconnect/delete.
 - Added Russian, German, and English UI and a public multilingual privacy notice.
 
@@ -43,4 +44,4 @@ The owner has tried the app with a personal Google account and reported successf
 
 ## Portfolio summary
 
-> I redesigned a Gmail job-alert automation around the job seeker's actual first-use journey: guided account setup, CV-based matching, one clear Apply action, and a dedicated workspace for recurring controls. I focused on reducing technical handoffs while surfacing the remaining Google permissions, Gemini data flow, and risks of automated email decisions.
+> I redesigned a Gmail job-alert automation around the job seeker's actual first-use journey: guided account setup, CV-based matching, one clear Apply action, and a dedicated workspace for recurring controls. I also made generated cover-letter text available beside each vacancy, reducing steps when an application form cannot accept a letter attachment. I focused on reducing technical handoffs while surfacing the remaining Google permissions, Gemini data flow, and risks of automated email decisions.

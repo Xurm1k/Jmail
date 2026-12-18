@@ -60,9 +60,10 @@ function writeToActiveMonthlySheet(aiData) {
     aiData.contact_email || "-",
     ""
   ];
+  
   while (rowData.length < coverLetterColumn) rowData.push("");
   rowData[coverLetterColumn - 1] = aiData.cover_letter ? signedCoverLetterText_(aiData.cover_letter) : "";
-  
+
   sheet.appendRow(rowData);
   const lastRow = sheet.getLastRow();
   try {

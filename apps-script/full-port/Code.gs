@@ -1513,10 +1513,9 @@ function ensureCopyableCoverLetterColumn_(sheet) {
   }
   const headers = sheet.getRange(1, 1, 1, lastColumn).getDisplayValues()[0];
   const existingIndex = headers.findIndex(value => String(value || "").trim().toLowerCase() === "anschreiben text");
-  if (existingIndex >= 0) return existingIndex + 1;
-  const column = Math.max(lastColumn, 9) + 1;
+  const column = existingIndex >= 0 ? existingIndex + 1 : Math.max(lastColumn, 9) + 1;
   const headerCell = sheet.getRange(1, column);
-  headerCell.setValue("Anschreiben Text");
+  if (existingIndex < 0) headerCell.setValue("Anschreiben Text");
   headerCell.setFontWeight("bold");
   headerCell.setWrap(true);
   try { sheet.setColumnWidth(column, 420); } catch (widthError) {}

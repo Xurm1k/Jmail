@@ -1498,7 +1498,7 @@ function getActiveMonthlySheet(spreadsheet) {
       const headerRange = templateSheet.getRange(1, 1, 1, templateSheet.getLastColumn());
       headerRange.copyTo(sheet.getRange(1, 1));
     } else {
-      sheet.appendRow(["Datum", "Firma", "Bereich", "Quelle", "Status", "Kanal", "Match Score", "CV-Vorlage", "Kontakt E-Mail", "Anschreiben Text"]);
+      sheet.appendRow(["Datum", "Firma", "Bereich", "Quelle", "Status", "Kanal", "Match Score", "CV-Vorlage", "Kontakt E-Mail"]);
     }
   }
   ensureCopyableCoverLetterColumn_(sheet);
@@ -1540,9 +1540,10 @@ function writeToActiveMonthlySheet(aiData) {
     aiData.contact_email || "-",
     ""
   ];
+  
   while (rowData.length < coverLetterColumn) rowData.push("");
   rowData[coverLetterColumn - 1] = aiData.cover_letter ? signedCoverLetterText_(aiData.cover_letter) : "";
-  
+
   sheet.appendRow(rowData);
   const lastRow = sheet.getLastRow();
   try {
